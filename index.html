@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>half & half — a little photo booth for two</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261209-21">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Half and half home"><span class="mark">h</span> half &amp; half</a>
+        <span class="top-note"><span class="live-dot"></span> a tiny booth for two</span>
+      </header>
+
+      <section class="booth" aria-labelledby="headline">
+        <div class="copy">
+          <p class="eyebrow"><span class="sparkle">✳</span> DISTANCE, BUT MAKE IT CUTE</p>
+          <h1 id="headline">Your half<br>is ready<span class="period">.</span></h1>
+          <p class="intro">Four little snapshots, one very big<br class="desktop-break"> “wish you were here.”</p>
+
+          <div class="status-row">
+            <span class="status-icon" aria-hidden="true">✦</span>
+            <div>
+              <strong id="status-title">Make your half</strong>
+              <span id="status-detail">Then send your bestie the invite.</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="button button-dark" id="capture-button" type="button">
+              <span class="button-icon" aria-hidden="true">◉</span>
+              <span id="capture-label">TAKE YOUR HALF</span>
+            </button>
+            <button class="button button-quiet" id="retake-button" type="button" hidden>↻ &nbsp; RETAKE</button>
+          </div>
+
+          <div class="secondary-actions">
+            <button class="text-button" id="invite-button" type="button" disabled title="Fill all four frames to unlock the invite">SEND YOUR BESTIE THE LINK <span aria-hidden="true">↗</span></button>
+            <button class="text-button" id="download-button" type="button" hidden>DOWNLOAD YOUR FRAME <span aria-hidden="true">↓</span></button>
+          </div>
+
+          <div class="customize-panel" aria-label="Photo booth customization">
+            <fieldset class="frame-picker">
+              <legend>FRAME DESIGN</legend>
+              <input id="frame-style" type="hidden" value="desktop">
+              <div class="frame-choice-grid" role="group" aria-label="Choose a frame design">
+                <button class="frame-choice" type="button" data-frame-style="desktop" aria-pressed="true">
+                  <span class="frame-swatch frame-swatch-desktop" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Desktop</span>
+                </button>
+                <button class="frame-choice" type="button" data-frame-style="night" aria-pressed="false">
+                  <span class="frame-swatch frame-swatch-night" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Dark sparkle</span>
+                </button>
+                <button class="frame-choice" type="button" data-frame-style="pink" aria-pressed="false">
+                  <span class="frame-swatch frame-swatch-pink" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Pink bow</span>
+                </button>
+                <button class="frame-choice" type="button" data-frame-style="checker" aria-pressed="false">
+                  <span class="frame-swatch frame-swatch-checker" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Checkerboard</span>
+                </button>
+                <button class="frame-choice" type="button" data-frame-style="roses" aria-pressed="false">
+                  <span class="frame-swatch frame-swatch-roses" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Rose garden</span>
+                </button>
+                <button class="frame-choice" type="button" data-frame-style="cloud" aria-pressed="false">
+                  <span class="frame-swatch frame-swatch-cloud" aria-hidden="true"><span class="swatch-header"></span><span class="swatch-rows"><i></i><i></i><i></i><i></i></span></span>
+                  <span>Blue cloud</span>
+                </button>
+              </div>
+            </fieldset>
+            <label class="customize-control" for="photo-filter">
+              <span>PHOTO FILTER</span>
+              <select id="photo-filter">
+                <option value="original">Original</option>
+                <option value="warm">Warm</option>
+                <option value="mono">Black &amp; white</option>
+                <option value="vintage">Soft vintage</option>
+                <option value="film90s">A nostalgic 90s film-camera</option>
+                <option value="disposable">Disposable Camera</option>
+                <option value="sepia">Vintage Sepia</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="friend-upload">
+            <span>Already got their pics?</span>
+            <label class="upload-link" for="friend-input">ADD YOUR BESTIE’S HALF <span aria-hidden="true">＋</span></label>
+            <input id="friend-input" type="file" accept="image/*" multiple hidden>
+          </div>
+          <p class="upload-guidance">Best fit: 1280 × 720 px (16:9). Any size works; photos auto-crop to fill.</p>
+          <p class="privacy-note"><span aria-hidden="true">♡</span> Your photos stay on this device.</p>
+        </div>
+
+        <div class="photo-side">
+          <img class="frame-art" alt="" aria-hidden="true">
+          <div class="tape tape-one" aria-hidden="true"></div>
+          <div class="tape tape-two" aria-hidden="true"></div>
+          <span class="frame-motif frame-motif-left" aria-hidden="true"></span>
+          <span class="frame-motif frame-motif-right" aria-hidden="true"></span>
+          <div class="strip-heading">
+            <span id="strip-label">YOUR HALF</span>
+            <span class="frame-count">01 — 04</span>
+          </div>
+          <div class="photo-strip" id="photo-strip" aria-label="Four-frame photo strip">
+            <div class="photo-row">
+              <div class="photo-cell empty-cell"><span class="pose pose-one" aria-hidden="true">☻</span><span class="frame-hint">first hello</span></div>
+              <div class="photo-cell friend-cell"><span class="friend-placeholder" aria-hidden="true">?</span></div>
+              <span class="frame-number">01</span>
+            </div>
+            <div class="photo-row">
+              <div class="photo-cell empty-cell"><span class="pose pose-two" aria-hidden="true">☻</span><span class="frame-hint">crazy ally one</span></div>
+              <div class="photo-cell friend-cell"><span class="friend-placeholder" aria-hidden="true">?</span></div>
+              <span class="frame-number">02</span>
+            </div>
+            <div class="photo-row">
+              <div class="photo-cell empty-cell"><span class="pose pose-three" aria-hidden="true">☻</span><span class="frame-hint">big smiles</span></div>
+              <div class="photo-cell friend-cell"><span class="friend-placeholder" aria-hidden="true">?</span></div>
+              <span class="frame-number">03</span>
+            </div>
+            <div class="photo-row">
+              <div class="photo-cell empty-cell"><span class="pose pose-four" aria-hidden="true">☻</span><span class="frame-hint">one for the road</span></div>
+              <div class="photo-cell friend-cell"><span class="friend-placeholder" aria-hidden="true">?</span></div>
+              <span class="frame-number">04</span>
+            </div>
+          </div>
+          <div class="strip-footer"><span>✦ MADE APART, KEPT TOGETHER ✦</span></div>
+          <p class="photo-caption" id="photo-caption">Your bestie’s half is waiting right here.</p>
+        </div>
+      </section>
+
+      <footer class="footer"><span>NO MATTER THE MILES</span><span class="footer-heart">♥</span><span>YOU’RE IN THE SAME PICTURE</span></footer>
+    </main>
+
+    <div class="camera-modal" id="camera-modal" hidden role="dialog" aria-modal="true" aria-labelledby="camera-title">
+      <div class="camera-card">
+        <button class="close-button" id="close-camera" type="button" aria-label="Close camera">×</button>
+        <p class="eyebrow"><span class="sparkle">✳</span> YOUR MOMENT, YOUR POSE</p>
+        <h2 id="camera-title">Let’s get your half.</h2>
+        <p class="camera-subtitle" id="camera-subtitle">A little camera permission, then four quick snaps.</p>
+        <div class="camera-view">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <img id="camera-preview" alt="Photo preview" hidden>
+          <div class="camera-placeholder" id="camera-placeholder"><span>✿</span><b>Your camera will show up here</b><small>Or add a photo from your device instead.</small></div>
+          <span class="countdown" id="countdown" hidden></span>
+        </div>
+        <div class="camera-controls">
+          <button class="button button-dark" id="shutter-button" type="button"><span class="button-icon">◉</span> <span id="shutter-label">OPEN CAMERA</span></button>
+          <label class="button button-light" for="self-input">UPLOAD A PHOTO</label>
+          <input id="self-input" type="file" accept="image/*" multiple hidden>
+        </div>
+        <p class="upload-guidance modal-guidance">Best fit: 1280 × 720 px (16:9). Any size works; photos auto-crop to fill.</p>
+        <p class="camera-progress" id="camera-progress">Frame 1 of 4</p>
+      </div>
+    </div>
+    <div class="crop-modal" id="crop-modal" hidden role="dialog" aria-modal="true" aria-labelledby="crop-title">
+      <div class="crop-card">
+        <button class="close-button" id="close-crop" type="button" aria-label="Cancel crop">×</button>
+        <p class="eyebrow"><span class="sparkle">✳</span> MAKE IT FIT</p>
+        <h2 id="crop-title">Crop your photo.</h2>
+        <p class="crop-instructions">Drag to reposition, then zoom until it feels right.</p>
+        <div class="crop-viewport" id="crop-viewport">
+          <canvas id="crop-preview" width="1280" height="720" aria-label="Photo crop preview"></canvas>
+          <span class="crop-guide" aria-hidden="true"></span>
+        </div>
+        <div class="crop-tools">
+          <label for="crop-zoom">ZOOM</label>
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+          <span id="crop-zoom-value">1.0×</span>
+        </div>
+        <p class="crop-progress" id="crop-progress">Photo 1 of 1</p>
+        <div class="crop-actions">
+          <button class="button button-quiet" id="cancel-crop" type="button">CANCEL</button>
+          <button class="button button-dark" id="confirm-crop" type="button">USE THIS CROP</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=20261209-24"></script>
+  </body>
+</html>
