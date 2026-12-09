@@ -87,14 +87,21 @@ async function requestInviteApi(method, options = {}) {
   const url = new URL(apiUrl);
   if (options.id) url.searchParams.set("id", options.id);
   let response;
-  try {
-    response = await fetch(url, {
-      method,
-      headers: method === "GET" ? undefined : { "Content-Type": "application/json" },
-      body: method === "GET" ? undefined : JSON.stringify(options.body || {}),
-    });
-  } catch (error) {
-    throw new Error("Could not reach the PHP API. Open the app through XAMPP Apache, not Live Server.");
+  const maxAttempts = method === "GET" ? 3 : 1;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      response = await fetch(url, {
+        method,
+        headers: method === "GET" ? undefined : { "Content-Type": "application/json" },
+        body: method === "GET" ? undefined : JSON.stringify(options.body || {}),
+      });
+      break;
+    } catch (error) {
+      if (attempt === maxAttempts - 1) {
+        throw new Error(`Could not connect to the PHP API at ${url.origin}. Keep XAMPP Apache running and open the app from its XAMPP URL.`);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)));
+    }
   }
 
   let result;
